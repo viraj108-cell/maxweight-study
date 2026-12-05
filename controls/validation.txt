@@ -1,0 +1,3 @@
+1320 runs; all jobs conserved, all second-half arrival cohorts complete.
+180 local-swap diagonal runs match V3 saved metrics (11 fields).
+No duplicate configuration/seed rows.

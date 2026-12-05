@@ -1,0 +1,1 @@
+240 runs; all arrivals and second-half cohort jobs conserved. 120 diagonal runs matched prior saved V2/V3 metrics. Short fixtures exact on both scenarios.

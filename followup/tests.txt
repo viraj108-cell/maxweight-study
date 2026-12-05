@@ -1,0 +1,17 @@
+test_conservation (test_simulator.SimulatorTests.test_conservation) ... ok
+test_distribution (test_simulator.SimulatorTests.test_distribution) ... ok
+test_drain_last_arrival (test_simulator.SimulatorTests.test_drain_last_arrival) ... ok
+test_estimator_exact (test_simulator.SimulatorTests.test_estimator_exact) ... ok
+test_gradual_capacity (test_simulator.SimulatorTests.test_gradual_capacity) ... ok
+test_load (test_simulator.SimulatorTests.test_load) ... ok
+test_local_swap_capacity (test_simulator.SimulatorTests.test_local_swap_capacity) ... ok
+test_local_swap_only_server_zero (test_simulator.SimulatorTests.test_local_swap_only_server_zero) ... ok
+test_no_arrivals (test_simulator.SimulatorTests.test_no_arrivals) ... ok
+test_nonpreemptive_two_slot (test_simulator.SimulatorTests.test_nonpreemptive_two_slot) ... ok
+test_regimes (test_simulator.SimulatorTests.test_regimes) ... ok
+test_seed_reproducibility (test_simulator.SimulatorTests.test_seed_reproducibility) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.226s
+
+OK

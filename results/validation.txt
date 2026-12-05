@@ -1,0 +1,3 @@
+67 configurations, 30 independent seeds per configuration, 2010 distinct run keys.
+Every run: total arrivals = total completions and second-half cohort arrivals = cohort completions.
+All 67 summary rows contain 30 runs.

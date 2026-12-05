@@ -1,0 +1,3 @@
+1050 new runs across 35 configurations; 2010 V2 runs reused; 3060 distinct run keys.
+All total and second-half cohort arrivals equal completions.
+All paired comparisons use identical seed sets.

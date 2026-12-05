@@ -1,0 +1,22 @@
+test_diagonals_match_v3_exactly (test_ablation.AblationTests.test_diagonals_match_v3_exactly) ... ok
+test_effective_bonus_and_count (test_ablation.AblationTests.test_effective_bonus_and_count) ... ok
+test_hybrids_conserve_and_reproduce (test_ablation.AblationTests.test_hybrids_conserve_and_reproduce) ... ok
+test_oracle_same_as_v3_and_zero_score_shortfall (test_ablation.AblationTests.test_oracle_same_as_v3_and_zero_score_shortfall) ... ok
+test_stationary_controls (test_ablation.AblationTests.test_stationary_controls) ... ok
+test_conservation (test_simulator.SimulatorTests.test_conservation) ... ok
+test_distribution (test_simulator.SimulatorTests.test_distribution) ... ok
+test_drain_last_arrival (test_simulator.SimulatorTests.test_drain_last_arrival) ... ok
+test_estimator_exact (test_simulator.SimulatorTests.test_estimator_exact) ... ok
+test_gradual_capacity (test_simulator.SimulatorTests.test_gradual_capacity) ... ok
+test_load (test_simulator.SimulatorTests.test_load) ... ok
+test_local_swap_capacity (test_simulator.SimulatorTests.test_local_swap_capacity) ... ok
+test_local_swap_only_server_zero (test_simulator.SimulatorTests.test_local_swap_only_server_zero) ... ok
+test_no_arrivals (test_simulator.SimulatorTests.test_no_arrivals) ... ok
+test_nonpreemptive_two_slot (test_simulator.SimulatorTests.test_nonpreemptive_two_slot) ... ok
+test_regimes (test_simulator.SimulatorTests.test_regimes) ... ok
+test_seed_reproducibility (test_simulator.SimulatorTests.test_seed_reproducibility) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.637s
+
+OK
