@@ -152,7 +152,6 @@ Remaining limitations: this is a qualitative independent reproduction with 30 ra
 - `results/estimator_traces.npz`: arrays [seed, sampled slot, metric], metric order MAE, coverage, discounted count.
 - `results/estimator_pair_mae.npz` and `estimator_pair_seed_counts.npz`: [sampled slot, class, server] mean absolute error and number of contributing seeds. NaN = undefined.
 - `results/config.json`: actual seed list and environment versions.
-- `STUDY_GUIDE.md`: hands-on work and theory exercises.
 
 ## V3 follow-up: preference reversal and load stress test
 
