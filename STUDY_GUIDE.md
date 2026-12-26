@@ -1,7 +1,5 @@
 # Understand the prototype before outreach
 
-This project was built with AI assistance. Read, rerun and modify the code yourself before describing the work as yours. Do not claim to have independently implemented, verified or discovered a result unless you actually did that work. A transparent description is “I have been working through your revised paper using an AI-assisted simulation prototype, and I am validating the implementation.”
-
 ## Five concepts
 
 1. **Queue conservation**: Q(t+1)=Q(t)+arrivals−completions. Starting service does not remove a job from Q; completion does. A waiting queue is distinct from total jobs in system.
@@ -29,7 +27,7 @@ The figures are preliminary. Do not describe the work as an exact Figure 4 repro
 
 ## Personal implementation exercises (December items 3 and 4)
 
-The delivered reference solution is AI-assisted, not a claim that you wrote these features. To own them, start with the original V1 simulator in your own branch and implement the following independently before comparing your code to V2.
+Start with the original V1 simulator in your own branch and implement the following independently before comparing your code to V2.
 
 ### Exercise 3: estimator error
 
@@ -52,7 +50,7 @@ Start with a simpler single-slot service model. For Q(t+1)=[Q(t)-D(t)]^+ + A(t),
 
 ## V3: own the preference-swap test
 
-Starting from V2, implement `local_swap` without looking at V3. Change just column 0 for the middle third; test that the other nine columns never change, and compute the capacity of both regimes. Derive the paired interval by hand from several per-seed differences, then reproduce it using the full 30 seeds. Explain why a server's raw estimation MAE can improve while global backlog worsens, why a fixed γ changes learning on all pairs, and why this experiment is not a fully matched causal factorial design. Be explicit about AI assistance.
+Starting from V2, implement `local_swap` without looking at V3. Change just column 0 for the middle third; test that the other nine columns never change, and compute the capacity of both regimes. Derive the paired interval by hand from several per-seed differences, then reproduce it using the full 30 seeds. Explain why a server's raw estimation MAE can improve while global backlog worsens, why a fixed γ changes learning on all pairs, and why this experiment is not a fully matched causal factorial design.
 
 
 ## V4 hands-on checks

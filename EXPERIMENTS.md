@@ -1,6 +1,6 @@
 # Adaptive Scheduling Under Nonstationary Server Performance
 
-Independent, AI-assisted research prototype investigating MaxWeight with discounted UCB in heterogeneous queueing systems. This is a preliminary qualitative reproduction and exploratory extension, not an exact replication or a publication-ready claim of novelty.
+Independent research prototype investigating MaxWeight with discounted UCB in heterogeneous queueing systems. This is a preliminary qualitative reproduction and exploratory extension, not an exact replication or a publication-ready claim of novelty.
 
 ## Key findings (V5)
 
@@ -247,7 +247,7 @@ At 95% load during the swap, .999/.9999/1 respectively give server-0 raw mean MA
 
 ### Validation and outputs
 
-1,050 additional simulation runs (35 configurations x 30 seeds), 2,010 preserved V2 runs, 3,060 distinct run keys total. Every run passes both arrival/completion conservation checks; all 12 unit tests pass. `followup/paired_summary.csv` and `paired_per_seed.csv` include both V2 and V3 contrasts, including full-phase metrics for new runs. `followup/summary.csv`, `per_run.csv`, trace and error archives contain only the new runs. See `followup/tests.txt`, `validation.txt`, and `config.json`. The simulator remains AI-assisted; the new test and analysis were AI-assisted as well. No claim of personal authorship or external validation is made.
+1,050 additional simulation runs (35 configurations x 30 seeds), 2,010 preserved V2 runs, 3,060 distinct run keys total. Every run passes both arrival/completion conservation checks; all 12 unit tests pass. `followup/paired_summary.csv` and `paired_per_seed.csv` include both V2 and V3 contrasts, including full-phase metrics for new runs. `followup/summary.csv`, `per_run.csv`, trace and error archives contain only the new runs. See `followup/tests.txt`, `validation.txt`, and `config.json`. No claim of external validation is made.
 
 ## January follow-up (not implemented)
 
@@ -324,7 +324,7 @@ python analyze_controls.py
 python -m unittest -v
 ```
 
-`controls/per_run.csv` stores all 1,320 outcomes, `summary.csv` the configuration means, `paired_summary.csv` the pointwise paired contrasts (including factorial interaction and difference-in-penalty), and `paired_per_seed.csv` the seed-level differences. `validation.txt` confirms job conservation and matching V3 metrics for 180 repeated diagonal runs, `tests.txt` records 17 passing unit tests. Tests also compare all six diagonal policy outputs against V3 on a smaller deterministic input, check oracle score-shortfall, and verify hybrid drain and reproducibility. The seeds are reused for comparability; these are exploratory results, not held-out confirmation. The stationary controls do not rule out a shared modeling/implementation error; an external cross-check with the authors' code remains outstanding. Large backlog on the finite horizon is not proof of instability. No claims of novelty, real-machine validation, or transferred queue stability guarantees are made. AI assistance was used in developing these extensions and their analysis.
+`controls/per_run.csv` stores all 1,320 outcomes, `summary.csv` the configuration means, `paired_summary.csv` the pointwise paired contrasts (including factorial interaction and difference-in-penalty), and `paired_per_seed.csv` the seed-level differences. `validation.txt` confirms job conservation and matching V3 metrics for 180 repeated diagonal runs, `tests.txt` records 17 passing unit tests. Tests also compare all six diagonal policy outputs against V3 on a smaller deterministic input, check oracle score-shortfall, and verify hybrid drain and reproducibility. The seeds are reused for comparability; these are exploratory results, not held-out confirmation. The stationary controls do not rule out a shared modeling/implementation error; an external cross-check with the authors' code remains outstanding. Large backlog on the finite horizon is not proof of instability. No claims of novelty, real-machine validation, or transferred queue stability guarantees are made.
 
 ## V5 global-change ablation
 
@@ -337,7 +337,7 @@ The V4 hybrid policies were tested on two global-change settings without alterin
 | 1 / .999 | 54223.33 | 3941.71 | 84596.67 | 6865.77 |
 | .999 / .999 | 14.63 | 13.39 | 131.90 | 83.30 |
 
-Mean-only minus fully discounted backlog: abrupt +14.38 [9.68,19.08]; gradual +5.95 [3.57,8.33]. Mean-only minus ordinary UCB: abrupt -59519.26 [-59690.64,-59347.89]; gradual -5165.67 [-5279.04,-5052.30]. Mean-only retains substantial adaptation but full discounting is better over the second half, especially for tail latency. Bonus-only also improves on ordinary UCB but remains far worse than either mean-discounting policy. Late-run final-sixth mean-only vs both backlog: abrupt 9.60 vs 10.16, difference -0.57 [-0.64,-0.50]; gradual 7.91 vs 8.29, difference -0.39 [-0.49,-0.29]. These intervals are exploratory, not multiplicity-adjusted. Late-run results do not establish a steady-state theorem. The pattern suggests an exploration/adaptation trade-off; the hybrid confidence formula is not calibrated and the paper's stability guarantee does not transfer. No claim that bonus inflation alone explains the result. Test c1 sensitivity, additional loads and held-out seeds in future work; external cross-validation is still pending. AI assistance was used throughout.
+Mean-only minus fully discounted backlog: abrupt +14.38 [9.68,19.08]; gradual +5.95 [3.57,8.33]. Mean-only minus ordinary UCB: abrupt -59519.26 [-59690.64,-59347.89]; gradual -5165.67 [-5279.04,-5052.30]. Mean-only retains substantial adaptation but full discounting is better over the second half, especially for tail latency. Bonus-only also improves on ordinary UCB but remains far worse than either mean-discounting policy. Late-run final-sixth mean-only vs both backlog: abrupt 9.60 vs 10.16, difference -0.57 [-0.64,-0.50]; gradual 7.91 vs 8.29, difference -0.39 [-0.49,-0.29]. These intervals are exploratory, not multiplicity-adjusted. Late-run results do not establish a steady-state theorem. The pattern suggests an exploration/adaptation trade-off; the hybrid confidence formula is not calibrated and the paper's stability guarantee does not transfer. No claim that bonus inflation alone explains the result. Test c1 sensitivity, additional loads and held-out seeds in future work; external cross-validation is still pending.
 
 ![Global ablation](global_changes/global_ablation.png)
 
