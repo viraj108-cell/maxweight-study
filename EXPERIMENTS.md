@@ -1,34 +1,15 @@
-# Adaptive Scheduling Under Nonstationary Server Performance
+# MaxWeight with discounted UCB: experiments
 
-Independent research prototype investigating MaxWeight with discounted UCB in heterogeneous queueing systems. This is a preliminary qualitative reproduction and exploratory extension, not an exact replication or a publication-ready claim of novelty.
+This file records all the experiments, in the order of the versions V2 to V5. The work is a qualitative reproduction of the paper with some extensions. It is not an exact replication.
 
-## Key findings (V5)
+The bundled results contain 4,620 runs from V2 to V5, which are 4,320 unique combinations of configuration and seed. The initial pilot is not in this count.
 
-- Mean-only discounting preserves adaptation to global shifts: mean backlog 29.01 vs 59,548.28 (ordinary UCB) after an abrupt switch, and 19.34 vs 5,185.01 under gradual drift at 95% load. Fully discounted UCB remains better during the transition (14.63 and 13.39 respectively).
-- Mean-only is competitive in the stationary and local-swap controls; bonus-only discounting does not recover comparable global adaptation. Thus decoupling the two memory mechanisms is a plausible trade-off, not a uniformly superior policy.
-- During the final sixth of each global run, mean-only has slightly lower backlog than full discounting, but worse second-half p99 latency. This motivates testing an adaptive bonus schedule, not removing exploration altogether.
-
-**Start here:** [V5 global-change ablation](#v5-global-change-ablation). V5 adds 240 executed runs, including 120 repeated baselines validated against V2/V3, for 4,620 executed V2–V5 runs (4,320 unique configuration/seed combinations under the prior counting convention).
-
-## Key findings (V4)
-
-- In a fully stationary system, discounting at gamma=.999 already increases backlog; at the identical arrival rate to the 95% local-swap test the penalty is 3.35 jobs, versus 16.59 with the swap. At 95% of the stationary system's own static capacity the penalty is 39.23 jobs.
-- In the local-swap 95% test, discounting both mean and UCB bonus gives 48.27 jobs, versus 31.68 with neither. Discounting the mean alone gives 32.13, and discounting the bonus alone gives 37.05. The two components interact; a mechanism based only on raw estimation error is inadequate.
-- In the local swap, both-discounted UCB has larger optimism bonuses and a greater true-score shortfall on unchanged servers than ordinary UCB. These are diagnostic results, not a proof of mediation or a stability theorem for hybrid policies.
-
-**Start here:** [V4 stationary controls and exploration ablation](#v4-stationary-controls-and-exploration-ablation). All V2/V3 files are preserved. V4 adds 1,320 runs (44 configurations x 30 seeds), including 180 repeat baseline runs that match V3, for 4,380 executed runs across versions V2–V4 (4,200 unique configuration/seed combinations when those 180 repeated baselines are counted once). The initial pilot is not included.
-
-## Key findings (V3)
-
-- In the global switch and gradual-drift tests, gamma=.999 dramatically reduces backlog compared with gamma=1, including at 95% of the worst-regime static capacity for gradual drift.
-- In isolated slowdown, recurring contention, **and a single-server preference reversal**, gamma=1 outperforms gamma=.999 at 70%, 85%, and 95% load. A preference reversal alone is therefore not sufficient for globally applied discounting to improve system backlog in this model.
-- During the local swap at 95% load, gamma=.999 improves the changed server's raw mean estimation error (7.35 vs 17.04 slots), but worsens it on the nine unchanged servers (6.74 vs 5.69). This motivates selective rather than global discounting; it does not demonstrate causation or validate an adaptive policy.
-
-**Earlier:** [V3 follow-up results](#v3-follow-up-preference-reversal-and-load-stress-test). V2 results are preserved in `results/`; 1,050 new runs and updated paired comparisons are in `followup/`.
-
-## Research question
-
-How does the benefit of discounting depend on the scope, persistence and direction of service-rate changes and on load? Can estimator and confidence-bonus memory be decoupled or adapted by server to balance rapid adaptation and low backlog?
+| Version | Test | Result |
+|---|---|---|
+| V2 | Global switch, gradual drift, isolated slowdown, contention | gamma=.999 gives a lower backlog for global changes. gamma=1 gives a lower backlog for local changes. |
+| V3 | One server reverses its preference (`local_swap`), and higher loads | gamma=1 is better than .999 at 70%, 85% and 95% load. |
+| V4 | Stationary controls, and separate discounts for the mean and the bonus | gamma=.999 increases backlog in a stationary system. The two discounts interact. |
+| V5 | Separate discounts with global changes | A discount on the mean gives most of the benefit. A discount on both is better in the second half. |
 
 ## Source and scope
 
@@ -159,7 +140,7 @@ For gradual drift at .99/.999/1, mean known-pair errors in the second half are 9
 
 The original nine unit tests cover the service distribution, regime boundary, no arrivals, exact two-slot service, seed reproducibility, conservation, last-slot drain, estimator accuracy on deterministic service and load calibration. Conservation assertions hold every slot, and both total and cohort completion are checked after drain. See `results/tests.txt` and `results/validation.txt`.
 
-Remaining limitations: this is a qualitative independent reproduction with 30 rather than 100 seeds, only two of the paper's learning/reference policies, an explicit unseen-pair initialization and Weibull discretization convention, synthetic workloads, and a finite observation horizon. No direct cross-check against the authors' proceedings implementation or proof of stability has been completed. The arithmetic of the confidence bonus was rearranged for efficiency, so bit-for-bit agreement with V1 is not claimed. The expanded paper and released code already vary discounting; novelty is not claimed. Our load and drain definitions are explicit modeling choices. The results motivate a change-aware estimator, but do not establish that one will outperform fixed discounting. No real machine measurements or adaptive estimator are included.
+Remaining limitations: this is a qualitative independent reproduction with 30 rather than 100 seeds, only two of the paper's learning/reference policies, an explicit unseen-pair initialization and Weibull discretization convention, synthetic workloads, and a finite observation horizon. No direct cross-check against the authors' proceedings implementation or proof of stability has been completed. The arithmetic of the confidence bonus was rearranged for efficiency, so bit-for-bit agreement with V1 is not claimed. The expanded paper and released code already vary discounting; novelty is not claimed. Our load and drain definitions are explicit modeling choices. I did not test an adaptive estimator, and there are no measurements from real machines.
 
 ## Files
 
@@ -199,12 +180,6 @@ python -m unittest -v
 
 ### New mean backlog results
 
-
-
-1. Cross-check proceedings stationary 1+Bernoulli configuration (arrival .75), using the proceedings-specific UCB formula and gamma mapping, against released `max_weight.py`. Match settings and compare independent seeded distributions, not necessarily identical sample paths.
-2. Prototype fast/slow estimators with a calibrated disagreement threshold; test against best fixed gamma on held-out seeds, accounting for exploration and threshold tuning.
-3. Collect real service durations from multiple machines under controlled load and document workload, hardware and measurement protocol.
-4. Write a two-page report only after the checks and measurements.
 | Scenario | Load | .99 | .995 | .999 | .9995 | .9999 | 1 | Oracle |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | local_swap | 0.70 | 22.85 | 15.23 | 10.96 | 10.62 | 10.51 | 10.19 | 11.09 |
@@ -249,13 +224,12 @@ At 95% load during the swap, .999/.9999/1 respectively give server-0 raw mean MA
 
 1,050 additional simulation runs (35 configurations x 30 seeds), 2,010 preserved V2 runs, 3,060 distinct run keys total. Every run passes both arrival/completion conservation checks; all 12 unit tests pass. `followup/paired_summary.csv` and `paired_per_seed.csv` include both V2 and V3 contrasts, including full-phase metrics for new runs. `followup/summary.csv`, `per_run.csv`, trace and error archives contain only the new runs. See `followup/tests.txt`, `validation.txt`, and `config.json`. No claim of external validation is made.
 
-## January follow-up (not implemented)
+## Future work
 
-1. Cross-check proceedings stationary 1+Bernoulli configuration against released code.
-2. Prototype selective and fast/slow estimators with held-out seeds and matched causal controls.
-3. Collect real machine service durations under controlled load.
-4. Write a two-page report after validation.
-
+1. Cross-check proceedings stationary 1+Bernoulli configuration (arrival .75), using the proceedings-specific UCB formula and gamma mapping, against released `max_weight.py`. Match settings and compare independent seeded distributions, not necessarily identical sample paths.
+2. Prototype fast/slow estimators with a calibrated disagreement threshold; test against best fixed gamma on held-out seeds, accounting for exploration and threshold tuning.
+3. Collect real service durations from multiple machines under controlled load and document workload, hardware and measurement protocol.
+4. Write a two-page report only after the checks and measurements.
 
 ## V4 stationary controls and exploration ablation
 
@@ -297,7 +271,7 @@ Maintain two discounted counts for each pair: N_m with discount gamma_m for the 
 | 1 / .999 | 10.84 | 17.93 | 37.05 | 22.42 | 60.68 |
 | .999 / .999 | 10.96 | 18.84 | 48.27 | 24.39 | 90.77 |
 
-At local swap 95%, relative to neither: mean-only +0.44 [-1.33,2.21]; bonus-only +5.36 [2.39,8.33]; both +16.59 [10.46,22.72]. Holding mean discounting fixed, switching the bonus from discounted to undiscounted reduces backlog by 16.14 [9.78,22.51] (approximately 97% of the observed full-discount penalty). This is a descriptive contrast, not a causal mediation percentage. The interaction (both - mean-only - bonus-only + neither) is +10.78 [4.25,17.32], so a simple additive decomposition would be misleading. At stationary own 95%, the same interaction is +31.22 [22.89,39.54]. Both components matter and the interaction is substantial. The mean-only hybrid is not shown to outperform ordinary UCB; the interval includes zero and this is not an equivalence test.
+At local swap 95%, relative to neither: mean-only +0.44 [-1.33,2.21]; bonus-only +5.36 [2.39,8.33]; both +16.59 [10.46,22.72]. Holding mean discounting fixed, switching the bonus from discounted to undiscounted reduces backlog by 16.14 [9.78,22.51] (approximately 97% of the observed full-discount penalty). This is a descriptive contrast, not a causal mediation percentage. The interaction (both - mean-only - bonus-only + neither) is +10.78 [4.25,17.32], so a simple additive decomposition would be misleading. At stationary own 95%, the same interaction is +31.22 [22.89,39.54]. The mean-only hybrid does not show a lower backlog than ordinary UCB. The interval includes zero, and this is not an equivalence test.
 
 ![Factorial ablation](controls/factorial_ablation.png)
 
@@ -312,7 +286,7 @@ At local swap 95%, relative to neither: mean-only +0.44 [-1.33,2.21]; bonus-only
 
 MAE and raw/effective bonuses are averaged over sampled known pairs and seeds, without workload weights. Effective bonus accounts for the denominator floor at 1. Decision diagnostics evaluate each free-server selection with positive true MaxWeight score using that policy's own current queue vector; mismatch can include tied choices, so relative score shortfall is more informative. True-score shortfall is 1 - selected true score / best true score. These are local action diagnostics, not comparisons on identical queue states across policies, nor an optimal-policy regret measure. Diagnostic choices may include selected queues with no waiting jobs, consistently with V3. The per-run file also includes dispatch counts and mean true service time of dispatched classes, plus the fraction of decisions with strictly lower true score and an actual dispatch.
 
-Notably, the mean-only hybrid has **worse** raw MAE than both-discounted UCB on both server groups, despite much lower system backlog. Bonus-only has lower unchanged-server MAE than ordinary UCB, yet higher backlog. Both results warn against treating overall raw MAE as the causal explanation. Discounted bonuses and changed assignment/sampling patterns plausibly contribute; the ablation gives intervention evidence for the combined update mechanisms, not proof that every extra exploratory action caused delay. For follow-up, consider server-specific discounting and a separate bonus calibration policy, tested on held-out seeds.
+The mean-only hybrid has a higher raw MAE than both-discounted UCB on both server groups, but its backlog is much lower. Bonus-only has lower unchanged-server MAE than ordinary UCB, yet higher backlog. Raw MAE alone thus does not explain the backlog. Discounted bonuses and different sampling patterns are possible causes. The ablation does not show that each extra exploration caused a delay. For follow-up, consider server-specific discounting and a separate bonus calibration policy, tested on held-out seeds.
 
 ![Mechanism diagnostics](controls/mechanism_diagnostics.png)
 
@@ -324,7 +298,7 @@ python analyze_controls.py
 python -m unittest -v
 ```
 
-`controls/per_run.csv` stores all 1,320 outcomes, `summary.csv` the configuration means, `paired_summary.csv` the pointwise paired contrasts (including factorial interaction and difference-in-penalty), and `paired_per_seed.csv` the seed-level differences. `validation.txt` confirms job conservation and matching V3 metrics for 180 repeated diagonal runs, `tests.txt` records 17 passing unit tests. Tests also compare all six diagonal policy outputs against V3 on a smaller deterministic input, check oracle score-shortfall, and verify hybrid drain and reproducibility. The seeds are reused for comparability; these are exploratory results, not held-out confirmation. The stationary controls do not rule out a shared modeling/implementation error; an external cross-check with the authors' code remains outstanding. Large backlog on the finite horizon is not proof of instability. No claims of novelty, real-machine validation, or transferred queue stability guarantees are made.
+`controls/per_run.csv` stores all 1,320 outcomes, `summary.csv` the configuration means, `paired_summary.csv` the pointwise paired contrasts (including factorial interaction and difference-in-penalty), and `paired_per_seed.csv` the seed-level differences. `validation.txt` confirms job conservation and matching V3 metrics for 180 repeated diagonal runs, `tests.txt` records 17 passing unit tests. Tests also compare all six diagonal policy outputs against V3 on a smaller deterministic input, check oracle score-shortfall, and verify hybrid drain and reproducibility. The seeds are reused for comparability; these are exploratory results, not held-out confirmation. The stationary controls do not rule out a shared modeling/implementation error; an external cross-check with the authors' code remains outstanding. Large backlog on the finite horizon is not proof of instability.
 
 ## V5 global-change ablation
 
@@ -337,7 +311,7 @@ The V4 hybrid policies were tested on two global-change settings without alterin
 | 1 / .999 | 54223.33 | 3941.71 | 84596.67 | 6865.77 |
 | .999 / .999 | 14.63 | 13.39 | 131.90 | 83.30 |
 
-Mean-only minus fully discounted backlog: abrupt +14.38 [9.68,19.08]; gradual +5.95 [3.57,8.33]. Mean-only minus ordinary UCB: abrupt -59519.26 [-59690.64,-59347.89]; gradual -5165.67 [-5279.04,-5052.30]. Mean-only retains substantial adaptation but full discounting is better over the second half, especially for tail latency. Bonus-only also improves on ordinary UCB but remains far worse than either mean-discounting policy. Late-run final-sixth mean-only vs both backlog: abrupt 9.60 vs 10.16, difference -0.57 [-0.64,-0.50]; gradual 7.91 vs 8.29, difference -0.39 [-0.49,-0.29]. These intervals are exploratory, not multiplicity-adjusted. Late-run results do not establish a steady-state theorem. The pattern suggests an exploration/adaptation trade-off; the hybrid confidence formula is not calibrated and the paper's stability guarantee does not transfer. No claim that bonus inflation alone explains the result. Test c1 sensitivity, additional loads and held-out seeds in future work; external cross-validation is still pending.
+Mean-only minus fully discounted backlog: abrupt +14.38 [9.68,19.08]; gradual +5.95 [3.57,8.33]. Mean-only minus ordinary UCB: abrupt -59519.26 [-59690.64,-59347.89]; gradual -5165.67 [-5279.04,-5052.30]. Mean-only retains substantial adaptation but full discounting is better over the second half, especially for tail latency. Bonus-only also improves on ordinary UCB but remains far worse than either mean-discounting policy. Late-run final-sixth mean-only vs both backlog: abrupt 9.60 vs 10.16, difference -0.57 [-0.64,-0.50]; gradual 7.91 vs 8.29, difference -0.39 [-0.49,-0.29]. These intervals are exploratory, not multiplicity-adjusted. Late-run results do not establish a steady-state theorem. The hybrid confidence formula is not calibrated, and the stability guarantee in the paper does not apply to it. These results do not show that a larger bonus is the only cause. Test c1 sensitivity, additional loads and held-out seeds in future work; external cross-validation is still pending.
 
 ![Global ablation](global_changes/global_ablation.png)
 

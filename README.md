@@ -1,14 +1,14 @@
-# Scheduling when servers change speed
+# Discounted UCB in MaxWeight scheduling
 
 Biraj Ghimire, Texas State University
 
-A scheduler has to learn how fast each server is while it's sending them jobs. If the speeds change, old measurements become wrong, so one idea is to slowly forget them. [Yang, Srikant and Ying](https://arxiv.org/abs/2209.01126v3) (AISTATS 2023) do this with MaxWeight and discounted UCB. I simulated it to see when forgetting helps and when it hurts.
+A scheduler must learn the speed of each server while it sends jobs to the servers. When a speed changes, the old measurements become wrong. [Yang, Srikant and Ying](https://arxiv.org/abs/2209.01126v3) (AISTATS 2023) use MaxWeight with discounted UCB, which slowly forgets old measurements. I simulated this method to find when it helps.
 
-## What I found
+If all the servers change, the discount decreases the number of jobs in the system by a large factor. If one server or no server changes, the discount increases the number of jobs.
 
-Forgetting helps a lot when every server changes and hurts when only one does, or none.
+## Two uses of old data
 
-The algorithm uses old data in two places: to estimate speed, and to decide how much to explore. I turned forgetting on for each one separately. The numbers are the average jobs in the system over 30 runs, so lower is better:
+The algorithm uses old data to estimate speed and to set the quantity of exploration. I applied the discount to each use separately. The table shows the average number of jobs in the system for 30 runs. A lower number is better.
 
 | What forgets | Nothing changes | One server changes | All change suddenly | All change slowly |
 |---|---:|---:|---:|---:|
@@ -17,15 +17,15 @@ The algorithm uses old data in two places: to estimate speed, and to decide how 
 | Exploration only | 60.68 | 37.05 | 54,223.33 | 3,941.71 |
 | Both | 90.77 | 48.27 | 14.63 | 13.39 |
 
-Forgetting only in the speed estimate gets most of the benefit and costs almost nothing when little changes. Doing both is still best when everything changes.
+Compare the numbers in one column only, because each column has a different load.
 
-The columns use different loads, so compare down a column and not across.
+A discount on only the speed estimate gives most of the benefit when all the servers change. When one server or no server changes, it has almost no cost. A discount on both is best when all the servers change.
 
 ![Total jobs over time when every server changes](global_changes/global_ablation.png)
 
-## Run it
+## Run the code
 
-Python 3.11 to 3.13.
+Use Python 3.11 to 3.13.
 
 ```bash
 python3 -m venv .venv
@@ -35,8 +35,8 @@ python -m unittest -v
 python experiments.py --runs 2 --horizon 4000 --extension-horizon 2000 --out smoke
 ```
 
-That last line is a quick test. The full setup, all the results and the statistics are in [EXPERIMENTS.md](EXPERIMENTS.md).
+The last command is a short test. For the full setup, the results and the statistics, see [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Limits
 
-These are early results on synthetic jobs. I haven't matched the paper's exact numbers or compared against the authors' code. The versions where only one part forgets are my own, and the paper's stability proof doesn't cover them.
+These are early results on synthetic jobs. I did not reproduce the exact numbers in the paper or compare my code with the code of the authors. The versions with one discount are my own, and the stability proof in the paper does not include them.
